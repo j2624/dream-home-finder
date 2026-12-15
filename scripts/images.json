@@ -1,0 +1,169 @@
+[
+ {
+  "file": "images/hero.jpg",
+  "prompt": "luxurious modern villa on a hillside with snow-capped Himalayan mountains, Himachal, India, architectural photography, golden hour, photorealistic",
+  "seed": 7,
+  "w": 1200,
+  "h": 840
+ },
+ {
+  "file": "images/P021.jpg",
+  "prompt": "2BHK Apartment in Dwarka, Delhi, India, architectural photography, real estate exterior, natural daylight, photorealistic",
+  "seed": 21
+ },
+ {
+  "file": "images/P023.jpg",
+  "prompt": "luxurious modern 3BHK Independent House in Saket, Delhi, India, architectural photography, real estate exterior, natural daylight, photorealistic",
+  "seed": 23
+ },
+ {
+  "file": "images/P026.jpg",
+  "prompt": "luxurious modern 4BHK Villa in Greater Kailash, Delhi, India, architectural photography, real estate exterior, natural daylight, photorealistic",
+  "seed": 26
+ },
+ {
+  "file": "images/P032.jpg",
+  "prompt": "2BHK Apartment in Zirakpur, Chandigarh, India, architectural photography, real estate exterior, natural daylight, photorealistic",
+  "seed": 32
+ },
+ {
+  "file": "images/P031.jpg",
+  "prompt": "3BHK Apartment in Mohali Sector 70, Chandigarh, India, architectural photography, real estate exterior, natural daylight, photorealistic",
+  "seed": 31
+ },
+ {
+  "file": "images/P039.jpg",
+  "prompt": "4BHK Villa in Zirakpur, Chandigarh, India, architectural photography, real estate exterior, natural daylight, photorealistic",
+  "seed": 39
+ },
+ {
+  "file": "images/P042.jpg",
+  "prompt": "3BHK Villa in Kasauli, Himachal, India, architectural photography, real estate exterior, natural daylight, photorealistic",
+  "seed": 42
+ },
+ {
+  "file": "images/P049.jpg",
+  "prompt": "3BHK Independent House in Manali, Himachal, India, architectural photography, real estate exterior, natural daylight, photorealistic",
+  "seed": 49
+ },
+ {
+  "file": "images/P046.jpg",
+  "prompt": "2BHK Apartment in Dharamshala, Himachal, India, architectural photography, real estate exterior, natural daylight, photorealistic",
+  "seed": 46
+ },
+ {
+  "file": "images/P001.jpg",
+  "prompt": "2BHK Apartment in Tilakwadi, Belagavi, India, architectural photography, real estate exterior, natural daylight, photorealistic",
+  "seed": 1
+ },
+ {
+  "file": "images/P006.jpg",
+  "prompt": "4BHK Villa in Hindwadi, Belagavi, India, architectural photography, real estate exterior, natural daylight, photorealistic",
+  "seed": 6
+ },
+ {
+  "file": "images/P003.jpg",
+  "prompt": "3BHK Independent House in Shahapur, Belagavi, India, architectural photography, real estate exterior, natural daylight, photorealistic",
+  "seed": 3
+ },
+ {
+  "file": "images/P051.jpg",
+  "prompt": "3BHK Villa in Alibaug, Konkan, India, architectural photography, real estate exterior, natural daylight, photorealistic",
+  "seed": 51
+ },
+ {
+  "file": "images/P053.jpg",
+  "prompt": "2BHK Apartment in Ratnagiri, Konkan, India, architectural photography, real estate exterior, natural daylight, photorealistic",
+  "seed": 53
+ },
+ {
+  "file": "images/P054.jpg",
+  "prompt": "3BHK Independent House in Dapoli, Konkan, India, architectural photography, real estate exterior, natural daylight, photorealistic",
+  "seed": 54
+ },
+ {
+  "file": "images/P056.jpg",
+  "prompt": "3BHK Independent House in Srinagar, Jammu and Kashmir, India, architectural photography, real estate exterior, natural daylight, photorealistic",
+  "seed": 56
+ },
+ {
+  "file": "images/P057.jpg",
+  "prompt": "2BHK Apartment in Srinagar, Jammu and Kashmir, India, architectural photography, real estate exterior, natural daylight, photorealistic",
+  "seed": 57
+ },
+ {
+  "file": "images/P058.jpg",
+  "prompt": "2BHK Apartment in Jammu, Jammu and Kashmir, India, architectural photography, real estate exterior, natural daylight, photorealistic",
+  "seed": 58
+ },
+ {
+  "file": "images/P063.jpg",
+  "prompt": "4BHK Villa in Dapoli, Konkan, India, architectural photography, real estate exterior, natural daylight, photorealistic",
+  "seed": 63
+ },
+ {
+  "file": "images/P068.jpg",
+  "prompt": "2BHK Independent House in Katra, Jammu and Kashmir, India, architectural photography, real estate exterior, natural daylight, photorealistic",
+  "seed": 68
+ },
+ {
+  "file": "images/P071.jpg",
+  "prompt": "luxurious modern 5BHK Villa in Vasant Vihar, Delhi, India, architectural photography, real estate exterior, natural daylight, photorealistic",
+  "seed": 71
+ },
+ {
+  "file": "images/P072.jpg",
+  "prompt": "luxurious modern 5BHK Villa in Sainik Farms, Delhi, India, architectural photography, real estate exterior, natural daylight, photorealistic",
+  "seed": 72
+ },
+ {
+  "file": "images/P073.jpg",
+  "prompt": "luxurious modern 5BHK Villa in Chandigarh Sector 9, Chandigarh, India, architectural photography, real estate exterior, natural daylight, photorealistic",
+  "seed": 73
+ },
+ {
+  "file": "images/P074.jpg",
+  "prompt": "luxurious modern 4BHK Villa in New Chandigarh, Chandigarh, India, architectural photography, real estate exterior, natural daylight, photorealistic",
+  "seed": 74
+ },
+ {
+  "file": "images/P075.jpg",
+  "prompt": "luxurious modern 4BHK Villa in Kasauli, Himachal, India, architectural photography, real estate exterior, natural daylight, photorealistic",
+  "seed": 75
+ },
+ {
+  "file": "images/P076.jpg",
+  "prompt": "luxurious modern 5BHK Villa in Shimla, Himachal, India, architectural photography, real estate exterior, natural daylight, photorealistic",
+  "seed": 76
+ },
+ {
+  "file": "images/P077.jpg",
+  "prompt": "luxurious modern 4BHK Villa in Hindwadi, Belagavi, India, architectural photography, real estate exterior, natural daylight, photorealistic",
+  "seed": 77
+ },
+ {
+  "file": "images/P078.jpg",
+  "prompt": "luxurious modern 5BHK Villa in Tilakwadi, Belagavi, India, architectural photography, real estate exterior, natural daylight, photorealistic",
+  "seed": 78
+ },
+ {
+  "file": "images/P079.jpg",
+  "prompt": "luxurious modern 5BHK Villa in Alibaug, Konkan, India, architectural photography, real estate exterior, natural daylight, photorealistic",
+  "seed": 79
+ },
+ {
+  "file": "images/P080.jpg",
+  "prompt": "luxurious modern 4BHK Villa in Malvan, Konkan, India, architectural photography, real estate exterior, natural daylight, photorealistic",
+  "seed": 80
+ },
+ {
+  "file": "images/P081.jpg",
+  "prompt": "luxurious modern 5BHK Villa in Srinagar, Jammu and Kashmir, India, architectural photography, real estate exterior, natural daylight, photorealistic",
+  "seed": 81
+ },
+ {
+  "file": "images/P082.jpg",
+  "prompt": "luxurious modern 4BHK Villa in Jammu, Jammu and Kashmir, India, architectural photography, real estate exterior, natural daylight, photorealistic",
+  "seed": 82
+ }
+]

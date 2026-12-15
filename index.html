@@ -60,7 +60,7 @@ nav div a{text-decoration:none;font-size:15px;opacity:.9}
 <g fill="#173a2e"><rect x="130" y="250" width="44" height="170"/><rect x="180" y="210" width="56" height="210"/><rect x="242" y="270" width="40" height="150"/><rect x="288" y="236" width="50" height="184"/></g>
 <g fill="#ffd9a8" opacity=".85"><rect x="140" y="266" width="8" height="10"/><rect x="156" y="290" width="8" height="10"/><rect x="192" y="228" width="8" height="10"/><rect x="212" y="256" width="8" height="10"/><rect x="198" y="300" width="8" height="10"/><rect x="252" y="290" width="8" height="10"/><rect x="300" y="252" width="8" height="10"/><rect x="318" y="284" width="8" height="10"/></g>
 <rect y="404" width="600" height="16" fill="#173a2e"/>
-</svg><img src="https://image.pollinations.ai/prompt/luxurious%20modern%20villa%20on%20a%20hillside%20with%20snow%20mountains%20Himachal%20India%20real%20estate%20photo%20golden%20hour?width=1200&height=840&nologo=true&seed=7" alt="AI-generated visual of a luxury hillside villa" onerror="this.remove()"><span>AI-generated visual</span></div>
+</svg><img src="images/hero.jpg" alt="AI-generated visual of a luxury hillside villa" onerror="this.remove()"><span>AI-generated visual</span></div>
 </div></header>
 
 <style>
@@ -198,7 +198,7 @@ const cities=[
 const col=Object.fromEntries(cities.map(x=>[x.n,x.c]));
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const inr=n=>n>=10000000?'₹'+(n/10000000).toFixed(n%10000000?2:0)+' crore':'₹'+(n/100000).toFixed(0)+' lakh';
-const img=h=>'https://image.pollinations.ai/prompt/'+encodeURIComponent((h.p>=LUX?'luxurious ':'')+(h.b==='-'?'':h.b+' ')+h.t+' in '+h.l+' '+h.c.replace('&','and')+' India real estate exterior photo daylight')+'?width=800&height=500&nologo=true&seed='+(parseInt(h.id.slice(1))+1);
+const img=h=>'images/'+h.id+'.jpg';
 const svgPic=h=>{const c=col[h.c];let hill=h.c==='Himachal';
  const sea=h.c==='Konkan';hill=hill||h.c==='Jammu & Kashmir';
  const bg=sea?'<rect y="80" width="320" height="80" fill="#5aa7b8"/><circle cx="260" cy="40" r="18" fill="#ffd9a8"/>':hill?'<path d="M0 90 L60 30 L110 80 L170 20 L240 85 L320 40 V160 H0Z" fill="#9cbcc8"/>':'<rect y="70" width="320" height="90" fill="#bcd3da"/>';
@@ -206,7 +206,7 @@ const svgPic=h=>{const c=col[h.c];let hill=h.c==='Himachal';
  :`<path d="M90 100 L160 50 L230 100Z" fill="${c}"/><rect x="104" y="100" width="112" height="60" fill="#f4efe6"/><rect x="150" y="118" width="20" height="42" fill="#7a4b33"/><rect x="118" y="112" width="20" height="18" fill="#cfe3ea"/><rect x="182" y="112" width="20" height="18" fill="#cfe3ea"/>`;
  const lux=h.p>=LUX?`<rect x="40" y="96" width="240" height="56" fill="#f7f4ee"/><rect x="40" y="88" width="240" height="10" fill="${c}"/><rect x="90" y="60" width="140" height="30" fill="#f7f4ee"/><rect x="84" y="54" width="152" height="8" fill="${c}"/>${[0,1,2,3,4].map(k=>`<rect x="${56+k*46}" y="108" width="30" height="32" fill="#9fc4d2"/>`).join('')}${[0,1,2].map(k=>`<rect x="${104+k*42}" y="66" width="28" height="20" fill="#9fc4d2"/>`).join('')}<rect x="10" y="146" width="120" height="8" rx="2" fill="#4fb0c6"/><circle cx="300" cy="118" r="16" fill="#3f6b55"/><rect x="298" y="128" width="4" height="24" fill="#5b3f2a"/>`:'';
  return `<svg viewBox="0 0 320 160" role="img" aria-label="Illustration of a ${esc(h.t)}"><rect width="320" height="160" fill="#dcebf0"/>${bg}${lux||b}<rect y="152" width="320" height="8" fill="#3f6b55"/></svg>`};
-const pic=h=>`<div class="ph">${svgPic(h)}<img src="${esc(h.u||img(h))}" alt="AI-generated visual of a ${esc(h.t)} in ${esc(h.l)}" loading="lazy" onerror="this.remove()"></div>`;
+const pic=h=>`<div class="ph">${svgPic(h)}<img src="${esc(img(h))}" alt="AI-generated visual of a ${esc(h.t)} in ${esc(h.l)}" loading="lazy" onerror="this.remove()"></div>`;
 document.getElementById('cityGrid').innerHTML=cities.map(x=>`<div class="city" style="--c:${x.c}"><h3>${x.n}</h3><strong>${x.k}</strong><p>homes listed</p><p>${x.d}</p></div>`).join('');
 const grid=document.getElementById('homeGrid'),f=document.getElementById('filters');
 const draw=c=>{grid.innerHTML=homes.filter(h=>c==='All'||(c==='Luxury'?h.p>=LUX:h.c===c)).sort((x,y)=>c==='Luxury'?y.p-x.p:0).map(h=>`<article class="home">${pic(h)}<div><h3>${esc(h.b==='-'?h.t:h.b+' '+h.t)}</h3><div class="price">${inr(h.p)}</div><p>${esc(h.l)}, ${esc(h.c)} · ${h.a} sq ft</p><span class="tag">${h.id}</span>${h.p>=LUX?' <span class="tag lux">Luxury</span>':''}</div></article>`).join('');
