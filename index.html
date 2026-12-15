@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dream Home Finder</title>
+<meta name="claude:search" content="A real estate website for finding homes in Delhi, Chandigarh, Himachal, Belagavi, the Konkan coast and Jammu and Kashmir. Visitors browse cities and sample listings, then open an enquiry form that sends them matched properties by email. Pine green and sky blue with illustrated mountains and city skylines, like a property portal landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1a15);--ink:light-dark(#14211b,#e8f0ec);--mute:light-dark(#55645c,#a4b5ac);--pine:#173a2e;--sky:light-dark(#d9eaf0,#1b3340);--acc:#d2553a;--card:light-dark(#f3f7f5,#15251e);--line:light-dark(#dde6e1,#25392f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,4vw,40px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--acc);color:#fff;font-weight:600;text-decoration:none}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{background:var(--pine);color:#fff}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+nav b{font-family:Outfit,sans-serif;font-size:20px}
+nav div{display:flex;gap:20px;flex-wrap:wrap}
+nav div a{text-decoration:none;font-size:15px;opacity:.9}
+</style>
+<nav><div class="wrap"><b>Dream Home Finder</b><div><a href="#cities">Cities</a><a href="#homes">Homes</a><a href="#how">How it works</a><a href="#enquire">Enquire</a></div></div></nav>
+
+<style>
+.hero{background:var(--pine);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center;padding-top:48px;padding-bottom:0}
+.hero h1{font-size:clamp(36px,5.5vw,56px)}
+.hero p{font-size:18px;max-width:34em;opacity:.92}
+.hero svg{display:block;width:100%;height:auto}
+.heroimg{position:relative;border-radius:16px 16px 0 0;overflow:hidden}.heroimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.heroimg span{position:absolute;right:10px;bottom:24px;font-size:13px;background:rgba(0,0,0,.55);color:#fff;padding:2px 8px;border-radius:6px}
+.hero .txt{padding-bottom:48px}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}.hero .txt{padding-bottom:0}}
+</style>
+<header class="hero"><div class="wrap">
+<div class="txt">
+<h1>Find your home in the city or a second home in the hills</h1>
+<p>Tell us what you want, in your own words. Our AI matches you with homes in Delhi, Chandigarh, Himachal, Belagavi, the Konkan coast and Jammu &amp; Kashmir, then emails you the best options with a short property video in your language.</p>
+<a class="btn" href="https://jyothi26prabhu.app.n8n.cloud/form/437550ed-9441-453b-8bfa-a5a4fca57742">Find your dream home</a>
+</div>
+<div class="heroimg"><svg viewBox="0 0 600 420" role="img" aria-label="Illustration of city towers in front of snow-capped mountains with a hillside house">
+<rect width="600" height="420" fill="#cfe3ea"/>
+<circle cx="470" cy="90" r="38" fill="#ffd9a8"/>
+<path d="M0 260 L120 120 L210 230 L320 70 L430 210 L520 130 L600 220 V420 H0Z" fill="#8fb3c0"/>
+<path d="M290 110 L320 70 L352 112 L335 104 L320 118 L305 104Z M98 146 L120 120 L142 148 L128 142 L120 152 L112 142Z" fill="#fff"/>
+<path d="M0 300 Q150 230 300 290 T600 270 V420 H0Z" fill="#3f6b55"/>
+<g fill="#2a4d3d"><path d="M60 300 l14 -40 14 40Z"/><path d="M84 306 l12 -34 12 34Z"/><path d="M520 286 l14 -42 14 42Z"/><path d="M548 292 l11 -32 11 32Z"/></g>
+<g transform="translate(400 238)"><path d="M0 40 L40 8 L80 40Z" fill="#d2553a"/><rect x="8" y="40" width="64" height="40" fill="#f4efe6"/><rect x="34" y="54" width="14" height="26" fill="#7a4b33"/><rect x="14" y="50" width="12" height="12" fill="#cfe3ea"/><rect x="54" y="50" width="12" height="12" fill="#cfe3ea"/></g>
+<g fill="#173a2e"><rect x="130" y="250" width="44" height="170"/><rect x="180" y="210" width="56" height="210"/><rect x="242" y="270" width="40" height="150"/><rect x="288" y="236" width="50" height="184"/></g>
+<g fill="#ffd9a8" opacity=".85"><rect x="140" y="266" width="8" height="10"/><rect x="156" y="290" width="8" height="10"/><rect x="192" y="228" width="8" height="10"/><rect x="212" y="256" width="8" height="10"/><rect x="198" y="300" width="8" height="10"/><rect x="252" y="290" width="8" height="10"/><rect x="300" y="252" width="8" height="10"/><rect x="318" y="284" width="8" height="10"/></g>
+<rect y="404" width="600" height="16" fill="#173a2e"/>
+</svg><img src="https://image.pollinations.ai/prompt/luxurious%20modern%20villa%20on%20a%20hillside%20with%20snow%20mountains%20Himachal%20India%20real%20estate%20photo%20golden%20hour?width=1200&height=840&nologo=true&seed=7" alt="AI-generated visual of a luxury hillside villa" onerror="this.remove()"><span>AI-generated visual</span></div>
+</div></header>
+
+<style>
+.band{padding:64px 0}
+.cities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.city{background:var(--card);border-radius:16px;padding:22px;border-top:6px solid var(--c)}
+.city h3{font-size:24px}
+.city strong{display:block;font-family:Outfit,sans-serif;font-size:40px;color:var(--c);margin-top:12px}
+.city p{margin:4px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:900px){.cities{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.legal{margin-top:20px;padding:14px 18px;border-radius:12px;background:var(--card);font-size:15px}
+@media(max-width:480px){.cities{grid-template-columns:1fr}}
+</style>
+<section class="band" id="cities"><div class="wrap">
+<h2>Six regions, one search</h2>
+<p class="note">Sample listings for demonstration.</p>
+<div class="cities" id="cityGrid"></div>
+<p class="legal">In Himachal, buyers from outside the state need government permission to buy land, so we list flats and villas. In Jammu &amp; Kashmir, any Indian citizen can buy non-agricultural property, but farmland is reserved for local agriculturists. Always have a lawyer check the papers.</p>
+</div></section>
+
+<style>
+.sky{background:var(--sky)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--pine);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--pine);color:#fff}
+.homes{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.home{background:var(--bg);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.home svg{display:block;width:100%;height:auto}
+.ph{position:relative;aspect-ratio:2/1;overflow:hidden;background:#dcebf0}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.home div{padding:16px}
+.home h3{font-size:20px}
+.home .price{font-family:Outfit,sans-serif;font-size:24px;color:var(--acc);margin:6px 0}
+.home p{margin:0;color:var(--mute);font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--card);margin-top:10px}
+.tag.lux{background:var(--pine);color:#fff}
+</style>
+<section class="band sky" id="homes"><div class="wrap">
+<h2>Homes buyers are asking about</h2>
+<p class="note">Sample listings for demonstration. Pictures are AI-generated visuals, not photos of the properties.</p>
+<div class="filters" id="filters"></div>
+<div class="homes" id="homeGrid"></div>
+</div></section>
+
+<style>
+.hills{background:var(--pine);color:#fff}
+.hills .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.hills p{font-size:17px;opacity:.92}
+.hills ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.hills li{background:rgba(255,255,255,.08);border-radius:12px;padding:16px 18px}
+.hills li b{display:block;font-family:Outfit,sans-serif;font-size:20px}
+@media(max-width:800px){.hills .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band hills"><div class="wrap">
+<div><h2>A second home where the air is clean</h2>
+<p>Many Delhi and Chandigarh families are looking at homes in Kasauli, Solan, Shimla and Dharamshala as a weekend or winter escape. We list apartments and villas in approved projects, and every Himachal enquiry gets a reminder to check the legal paperwork before buying, since land rules for buyers from outside the state are strict.</p></div>
+<ul><li><b>2 to 6 hours away</b>Hill towns within a drive of Delhi and Chandigarh</li><li><b>Flats and villas</b>Easier for outside buyers than land</li><li><b>Legal check first</b>We always flag Himachal's land rules</li></ul>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px;counter-reset:s}
+.step{background:var(--card);border-radius:16px;padding:22px}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--acc);color:#fff;font:700 18px Outfit,sans-serif;margin-bottom:12px}
+.step h3{font-size:20px}
+.step p{margin:6px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band" id="how"><div class="wrap">
+<h2>How it works</h2>
+<div class="steps">
+<div class="step"><h3>Tell us your dream</h3><p>City, budget, type, and a line in your own words, like "a traditional house in the mountains".</p></div>
+<div class="step"><h3>AI finds matches</h3><p>Only available homes within your budget and city, never made-up ones.</p></div>
+<div class="step"><h3>Email with video</h3><p>Your matches arrive by email with a short video, voiced in Hindi, Punjabi, English, Kannada or Marathi.</p></div>
+<div class="step"><h3>We call you</h3><p>Our team follows up on WhatsApp to plan a visit.</p></div>
+</div>
+</div></section>
+
+<style>
+.cta{background:var(--acc);color:#fff;text-align:center}
+.cta p{font-size:18px;max-width:36em;margin:14px auto 24px}
+.cta .btn{background:#fff;color:var(--acc)}
+footer{background:var(--pine);color:#fff;padding:28px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+<section class="band cta" id="enquire"><div class="wrap">
+<h2>Ready to find your home?</h2>
+<p>The form takes two minutes. Your matched homes come straight to your inbox.</p>
+<a class="btn" href="https://jyothi26prabhu.app.n8n.cloud/form/437550ed-9441-453b-8bfa-a5a4fca57742">Open the enquiry form</a>
+</div></section>
+<footer><div class="wrap"><span>Dream Home Finder, powered by Alora AI Services</span><span>Delhi · Chandigarh · Himachal · Belagavi · Konkan · Jammu &amp; Kashmir</span></div></footer>
+
+<script>
+{
+const homes=[
+{id:'P021',t:'Apartment',b:'2BHK',l:'Dwarka',c:'Delhi',p:9500000,a:1050},
+{id:'P023',t:'Independent House',b:'3BHK',l:'Saket',c:'Delhi',p:35000000,a:1800},
+{id:'P026',t:'Villa',b:'4BHK',l:'Greater Kailash',c:'Delhi',p:75000000,a:2700},
+{id:'P032',t:'Apartment',b:'2BHK',l:'Zirakpur',c:'Chandigarh',p:5500000,a:1150},
+{id:'P031',t:'Apartment',b:'3BHK',l:'Mohali Sector 70',c:'Chandigarh',p:9500000,a:1600},
+{id:'P039',t:'Villa',b:'4BHK',l:'Zirakpur',c:'Chandigarh',p:18500000,a:2600},
+{id:'P042',t:'Villa',b:'3BHK',l:'Kasauli',c:'Himachal',p:25000000,a:2200},
+{id:'P049',t:'Independent House',b:'3BHK',l:'Manali',c:'Himachal',p:15000000,a:1800},
+{id:'P046',t:'Apartment',b:'2BHK',l:'Dharamshala',c:'Himachal',p:6000000,a:1000},
+{id:'P001',t:'Apartment',b:'2BHK',l:'Tilakwadi',c:'Belagavi',p:5200000,a:1050},
+{id:'P006',t:'Villa',b:'4BHK',l:'Hindwadi',c:'Belagavi',p:16500000,a:2800},
+{id:'P003',t:'Independent House',b:'3BHK',l:'Shahapur',c:'Belagavi',p:9500000,a:1800},
+{id:'P051',t:'Villa',b:'3BHK',l:'Alibaug',c:'Konkan',p:22000000,a:2400},
+{id:'P053',t:'Apartment',b:'2BHK',l:'Ratnagiri',c:'Konkan',p:5500000,a:1050},
+{id:'P054',t:'Independent House',b:'3BHK',l:'Dapoli',c:'Konkan',p:9500000,a:1700},
+{id:'P056',t:'Independent House',b:'3BHK',l:'Srinagar',c:'Jammu & Kashmir',p:12000000,a:2000},
+{id:'P057',t:'Apartment',b:'2BHK',l:'Srinagar',c:'Jammu & Kashmir',p:7000000,a:1100},
+{id:'P058',t:'Apartment',b:'2BHK',l:'Jammu',c:'Jammu & Kashmir',p:5500000,a:1050},
+{id:'P063',t:'Villa',b:'4BHK',l:'Dapoli',c:'Konkan',p:18000000,a:3000},
+{id:'P068',t:'Independent House',b:'2BHK',l:'Katra',c:'Jammu & Kashmir',p:5500000,a:1200},
+{id:'P071',t:'Villa',b:'5BHK',l:'Vasant Vihar',c:'Delhi',p:250000000,a:6000},
+{id:'P072',t:'Villa',b:'5BHK',l:'Sainik Farms',c:'Delhi',p:180000000,a:8000},
+{id:'P073',t:'Villa',b:'5BHK',l:'Chandigarh Sector 9',c:'Chandigarh',p:120000000,a:5500},
+{id:'P074',t:'Villa',b:'4BHK',l:'New Chandigarh',c:'Chandigarh',p:45000000,a:4000},
+{id:'P075',t:'Villa',b:'4BHK',l:'Kasauli',c:'Himachal',p:55000000,a:4200},
+{id:'P076',t:'Villa',b:'5BHK',l:'Shimla',c:'Himachal',p:70000000,a:5000},
+{id:'P077',t:'Villa',b:'4BHK',l:'Hindwadi',c:'Belagavi',p:30000000,a:4000},
+{id:'P078',t:'Villa',b:'5BHK',l:'Tilakwadi',c:'Belagavi',p:35000000,a:4500},
+{id:'P079',t:'Villa',b:'5BHK',l:'Alibaug',c:'Konkan',p:95000000,a:6000},
+{id:'P080',t:'Villa',b:'4BHK',l:'Malvan',c:'Konkan',p:40000000,a:3800},
+{id:'P081',t:'Villa',b:'5BHK',l:'Srinagar',c:'Jammu & Kashmir',p:65000000,a:5000},
+{id:'P082',t:'Villa',b:'4BHK',l:'Jammu',c:'Jammu & Kashmir',p:32000000,a:4200}];
+const LUX=30000000;
+const cities=[
+{n:'Delhi',c:'#d2553a',k:12,d:'Dwarka, Saket, Vasant Vihar, Greater Kailash'},
+{n:'Chandigarh',c:'#2f7d6d',k:12,d:'Mohali, Zirakpur, Panchkula, Sector 9'},
+{n:'Himachal',c:'#3a6ea5',k:12,d:'Kasauli, Solan, Shimla, Dharamshala, Manali'},
+{n:'Belagavi',c:'#8a5a2b',k:22,d:'Tilakwadi, Hindwadi, Shahapur, Camp'},
+{n:'Konkan',c:'#1f8a9c',k:12,d:'Alibaug, Ratnagiri, Dapoli, Malvan'},
+{n:'Jammu & Kashmir',c:'#6b4fa0',k:12,d:'Srinagar, Jammu, Katra'}];
+const col=Object.fromEntries(cities.map(x=>[x.n,x.c]));
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const inr=n=>n>=10000000?'₹'+(n/10000000).toFixed(n%10000000?2:0)+' crore':'₹'+(n/100000).toFixed(0)+' lakh';
+const img=h=>'https://image.pollinations.ai/prompt/'+encodeURIComponent((h.p>=LUX?'luxurious ':'')+(h.b==='-'?'':h.b+' ')+h.t+' in '+h.l+' '+h.c.replace('&','and')+' India real estate exterior photo daylight')+'?width=800&height=500&nologo=true&seed='+(parseInt(h.id.slice(1))+1);
+const svgPic=h=>{const c=col[h.c];let hill=h.c==='Himachal';
+ const sea=h.c==='Konkan';hill=hill||h.c==='Jammu & Kashmir';
+ const bg=sea?'<rect y="80" width="320" height="80" fill="#5aa7b8"/><circle cx="260" cy="40" r="18" fill="#ffd9a8"/>':hill?'<path d="M0 90 L60 30 L110 80 L170 20 L240 85 L320 40 V160 H0Z" fill="#9cbcc8"/>':'<rect y="70" width="320" height="90" fill="#bcd3da"/>';
+ const b=h.t==='Apartment'?`<rect x="110" y="40" width="100" height="120" fill="${c}"/>${[0,1,2,3].map(r=>[0,1,2].map(k=>`<rect x="${122+k*28}" y="${52+r*26}" width="16" height="14" fill="#fff" opacity=".8"/>`).join('')).join('')}`
+ :`<path d="M90 100 L160 50 L230 100Z" fill="${c}"/><rect x="104" y="100" width="112" height="60" fill="#f4efe6"/><rect x="150" y="118" width="20" height="42" fill="#7a4b33"/><rect x="118" y="112" width="20" height="18" fill="#cfe3ea"/><rect x="182" y="112" width="20" height="18" fill="#cfe3ea"/>`;
+ const lux=h.p>=LUX?`<rect x="40" y="96" width="240" height="56" fill="#f7f4ee"/><rect x="40" y="88" width="240" height="10" fill="${c}"/><rect x="90" y="60" width="140" height="30" fill="#f7f4ee"/><rect x="84" y="54" width="152" height="8" fill="${c}"/>${[0,1,2,3,4].map(k=>`<rect x="${56+k*46}" y="108" width="30" height="32" fill="#9fc4d2"/>`).join('')}${[0,1,2].map(k=>`<rect x="${104+k*42}" y="66" width="28" height="20" fill="#9fc4d2"/>`).join('')}<rect x="10" y="146" width="120" height="8" rx="2" fill="#4fb0c6"/><circle cx="300" cy="118" r="16" fill="#3f6b55"/><rect x="298" y="128" width="4" height="24" fill="#5b3f2a"/>`:'';
+ return `<svg viewBox="0 0 320 160" role="img" aria-label="Illustration of a ${esc(h.t)}"><rect width="320" height="160" fill="#dcebf0"/>${bg}${lux||b}<rect y="152" width="320" height="8" fill="#3f6b55"/></svg>`};
+const pic=h=>`<div class="ph">${svgPic(h)}<img src="${esc(h.u||img(h))}" alt="AI-generated visual of a ${esc(h.t)} in ${esc(h.l)}" loading="lazy" onerror="this.remove()"></div>`;
+document.getElementById('cityGrid').innerHTML=cities.map(x=>`<div class="city" style="--c:${x.c}"><h3>${x.n}</h3><strong>${x.k}</strong><p>homes listed</p><p>${x.d}</p></div>`).join('');
+const grid=document.getElementById('homeGrid'),f=document.getElementById('filters');
+const draw=c=>{grid.innerHTML=homes.filter(h=>c==='All'||(c==='Luxury'?h.p>=LUX:h.c===c)).sort((x,y)=>c==='Luxury'?y.p-x.p:0).map(h=>`<article class="home">${pic(h)}<div><h3>${esc(h.b==='-'?h.t:h.b+' '+h.t)}</h3><div class="price">${inr(h.p)}</div><p>${esc(h.l)}, ${esc(h.c)} · ${h.a} sq ft</p><span class="tag">${h.id}</span>${h.p>=LUX?' <span class="tag lux">Luxury</span>':''}</div></article>`).join('');
+ f.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c))};
+f.innerHTML=['All','Luxury',...cities.map(x=>x.n)].map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+f.addEventListener('click',e=>{const b=e.target.closest('button');if(b)draw(b.dataset.c)});
+draw('All');
+// Paste the Google Sheet "Publish to web" CSV link of the Properties tab here to load all listings live.
+const SHEET_CSV='';
+if(SHEET_CSV){fetch(SHEET_CSV).then(r=>r.text()).then(t=>{
+ const rows=[];let row=[],cell='',q=false;
+ for(let i=0;i<t.length;i++){const ch=t[i];
+  if(q){if(ch=='"'){if(t[i+1]=='"'){cell+='"';i++}else q=false}else cell+=ch}
+  else if(ch=='"')q=true;else if(ch==','){row.push(cell);cell=''}
+  else if(ch=='\n'){row.push(cell);rows.push(row);row=[];cell=''}else if(ch!='\r')cell+=ch}
+ if(cell||row.length){row.push(cell);rows.push(row)}
+ const hd=rows.shift().map(x=>x.trim()),ix=k=>hd.indexOf(k);
+ const live=rows.filter(r=>r[ix('Property ID')]&&r[ix('Status')]!=='Sold').map(r=>({id:r[ix('Property ID')],t:r[ix('Type')],b:r[ix('BHK')],l:r[ix('Locality')],c:r[ix('City')],p:Number(String(r[ix('Price')]).replace(/[^0-9.]/g,'')),a:r[ix('Area (sq ft)')],u:ix('Image URL')>-1?r[ix('Image URL')]:''}));
+ if(live.length){homes.length=0;homes.push(...live);draw('All')}
+}).catch(()=>{})}
+}
+</script>
+</body>
+</html>
