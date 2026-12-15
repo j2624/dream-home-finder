@@ -229,5 +229,15 @@ if(SHEET_CSV){fetch(SHEET_CSV).then(r=>r.text()).then(t=>{
 }).catch(()=>{})}
 }
 </script>
+<link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet">
+<style>:root{--chat--color-primary:#d2553a;--chat--color-secondary:#173a2e;--chat--toggle--background:#d2553a;--chat--header--background:#173a2e}</style>
+<script type="module">
+import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+createChat({
+ webhookUrl: 'https://jyothi26prabhu.app.n8n.cloud/webhook/57a6c00e-1632-4ba2-bbc5-25e672169c7b/chat',
+ initialMessages: ['Namaste! 🏡', 'Ask me about homes in Delhi, Chandigarh, Himachal, Belagavi, Konkan or Jammu & Kashmir. Hindi, Punjabi or English, any is fine.'],
+ i18n: { en: { title: 'Dream Home Assistant', subtitle: 'Ask about any home, any time', footer: '', getStarted: 'New chat', inputPlaceholder: 'Type your question…' } }
+});
+</script>
 </body>
 </html>
