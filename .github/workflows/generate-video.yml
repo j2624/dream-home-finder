@@ -1,0 +1,277 @@
+
+name: Dream Home Video Generator
+
+on:
+  workflow_dispatch:
+    inputs:
+      image_url:
+        description: "First property image URL"
+        required: true
+        type: string
+
+      image_urls:
+        description: "All image URLs as JSON array"
+        required: false
+        type: string
+        default: "[]"
+
+      language:
+        description: "Select language"
+        required: true
+        type: choice
+        default: English
+        options:
+          - English
+          - Hindi
+          - Punjabi
+          - Kannada
+          - Marathi
+
+      voice_text:
+        description: "Complete property narration"
+        required: true
+        type: string
+
+      music_url:
+        description: "Optional background music URL"
+        required: false
+        type: string
+
+      brand:
+        description: "Business name"
+        required: false
+        default: "Dream Home Finder"
+        type: string
+
+      website:
+        description: "Business website"
+        required: false
+        default: "j2624.github.io/dream-home-finder"
+        type: string
+
+      phone:
+        description: "Business phone number"
+        required: false
+        default: "8976836300"
+        type: string
+
+      video_duration:
+        description: "Minimum video duration"
+        required: false
+        default: "45"
+        type: string
+
+      video_name:
+        description: "File name for the video (e.g. P042-Punjabi)"
+        required: false
+        default: "property-video"
+        type: string
+
+      video_format:
+        description: "Video format"
+        required: true
+        type: choice
+        default: landscape
+        options:
+          - landscape
+          - vertical
+          - square
+
+permissions:
+  contents: write
+
+jobs:
+  generate-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg and Python tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg python3-pip fonts-dejavu-core
+          python3 -m pip install edge-tts gTTS
+
+      - name: Download all images
+        env:
+          IMAGE_URL: ${{ inputs.image_url }}
+          IMAGE_URLS: ${{ inputs.image_urls }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import json
+          import subprocess
+
+          urls = json.loads(
+              os.environ.get("IMAGE_URLS") or "[]"
+          )
+
+          if not isinstance(urls, list):
+              raise ValueError("image_urls must be a JSON array")
+
+          if not urls:
+              urls = [os.environ["IMAGE_URL"]]
+
+          if len(urls) > 12:
+              raise ValueError("Maximum 12 images allowed")
+
+          os.makedirs("images", exist_ok=True)
+
+          for i, url in enumerate(urls):
+              if not isinstance(url, str) or not url.startswith("https://"):
+                  raise ValueError("Invalid image URL")
+
+              filename = f"images/scene_{i:03d}.jpg"
+
+              subprocess.run([
+                  "curl", "--fail", "--location",
+                  "--max-time", "120",
+                  "--retry", "2",
+                  url, "--output", filename
+              ], check=True)
+
+          print(f"Downloaded {len(urls)} images")
+          PY
+
+      - name: Generate multilingual AI voice (female)
+        env:
+          LANGUAGE: ${{ inputs.language }}
+          VOICE_TEXT: ${{ inputs.voice_text }}
+        run: |
+          case "$LANGUAGE" in
+            English)
+              VOICE="en-IN-NeerjaNeural"
+              ;;
+            Hindi)
+              VOICE="hi-IN-SwaraNeural"
+              ;;
+            Punjabi)
+              # Use a Punjabi female voice from edge-tts if one exists
+              VOICE=$(edge-tts --list-voices 2>/dev/null \
+                | awk '/^pa-IN/ && /Female/ {print $1; exit}')
+              ;;
+            Kannada)
+              VOICE="kn-IN-SapnaNeural"
+              ;;
+            Marathi)
+              VOICE="mr-IN-AarohiNeural"
+              ;;
+            *)
+              echo "Unsupported language: $LANGUAGE"
+              exit 1
+              ;;
+          esac
+
+          if [ -n "$VOICE" ]; then
+            echo "Using edge-tts voice: $VOICE"
+            edge-tts \
+              --voice "$VOICE" \
+              --text "$VOICE_TEXT" \
+              --write-media voice.mp3 || rm -f voice.mp3
+          fi
+
+          # Backup for Punjabi (or if edge-tts fails): Google voice
+          if [ ! -s voice.mp3 ]; then
+            case "$LANGUAGE" in
+              English) GLANG="en" ;;
+              Hindi) GLANG="hi" ;;
+              Punjabi) GLANG="pa" ;;
+              Kannada) GLANG="kn" ;;
+              Marathi) GLANG="mr" ;;
+            esac
+            echo "Using Google voice for $LANGUAGE ($GLANG)"
+            python3 -c "import os; from gtts import gTTS; gTTS(os.environ['VOICE_TEXT'], lang='$GLANG').save('voice.mp3')"
+          fi
+
+          test -s voice.mp3
+
+      - name: Prepare background music
+        env:
+          MUSIC_URL: ${{ inputs.music_url }}
+        run: |
+          if [ -n "$MUSIC_URL" ]; then
+            curl --fail --location \
+              --max-time 120 \
+              "$MUSIC_URL" \
+              --output music.mp3
+          else
+            echo "Python will generate background music."
+          fi
+
+      - name: Generate complete video
+        env:
+          BRAND: ${{ inputs.brand }}
+          WEBSITE: ${{ inputs.website }}
+          PHONE: ${{ inputs.phone }}
+          DURATION: ${{ inputs.video_duration }}
+          FORMAT: ${{ inputs.video_format }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import glob
+          import subprocess
+
+          images = sorted(glob.glob("images/*.jpg"))
+
+          if not images:
+              raise RuntimeError("No images downloaded")
+
+          command = [
+              "python3",
+              "video_generator.py",
+              images[0],
+              "output.mp4",
+              "--duration", os.environ["DURATION"],
+              "--business", os.environ["BRAND"],
+              "--website", os.environ["WEBSITE"],
+              "--phone", os.environ["PHONE"],
+              "--format", os.environ["FORMAT"]
+          ]
+
+          if len(images) > 1:
+              command += ["--images"] + images[1:]
+
+          subprocess.run(command, check=True)
+          PY
+
+      - name: Verify final video and audio
+        run: |
+          test -s output.mp4
+
+          ffprobe -v error \
+            -select_streams a:0 \
+            -show_entries stream=codec_name \
+            -of csv=p=0 output.mp4 | grep -q aac
+
+          ffprobe -v error \
+            -show_entries format=duration \
+            -of default=noprint_wrappers=1 \
+            output.mp4
+
+      - name: Save generated video
+        uses: actions/upload-artifact@v4
+        with:
+          name: dream-home-video-${{ inputs.language }}
+          path: output.mp4
+          retention-days: 7
+
+      - name: Publish video on the website
+        env:
+          NAME: ${{ inputs.video_name }}
+        run: |
+          SAFE=$(echo "$NAME" | tr -cd 'A-Za-z0-9_-')
+          [ -n "$SAFE" ] || SAFE="property-video"
+          mkdir -p videos
+          cp output.mp4 "videos/$SAFE.mp4"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add "videos/$SAFE.mp4"
+          git commit -m "Add video $SAFE"
+          for i in 1 2 3 4 5; do
+            git pull --rebase && git push && break
+            sleep 10
+          done
+          echo "Video: https://j2624.github.io/dream-home-finder/videos/$SAFE.mp4"
