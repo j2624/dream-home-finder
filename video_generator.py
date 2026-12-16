@@ -144,18 +144,21 @@ def create_video(
 
             clip_path = folder / f"clip_{index}.mp4"
 
+            # Slow, smooth Ken Burns zoom. The image is scaled up 3x first
+            # so the zoom does not shake or flicker.
+            zoom_step = 0.12 / max(frames, 1)
             filters = (
-                f"scale={width}:{height}:"
+                f"scale={width*3}:{height*3}:"
                 "force_original_aspect_ratio=increase,"
-                f"crop={width}:{height},"
-                "zoompan=z='min(1+0.0002*on,1.15)':"
+                f"crop={width*3}:{height*3},"
+                f"zoompan=z='1+{zoom_step:.6f}*on':"
                 "x='iw/2-iw/zoom/2':"
                 "y='ih/2-ih/zoom/2':"
                 f"d=1:s={width}x{height}:fps={fps}"
             )
 
             if len(image_list) > 1:
-                fade = min(0.4, clip_duration / 3)
+                fade = min(1.0, clip_duration / 4)
 
                 filters += (
                     f",fade=t=in:st=0:d={fade},"
