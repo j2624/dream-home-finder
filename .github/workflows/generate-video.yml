@@ -118,13 +118,13 @@ jobs:
           if len(urls) > 12:
               raise ValueError("Maximum 12 images allowed")
 
-          os.makedirs("images", exist_ok=True)
+          os.makedirs("scenes", exist_ok=True)
 
           for i, url in enumerate(urls):
               if not isinstance(url, str) or not url.startswith("https://"):
                   raise ValueError("Invalid image URL")
 
-              filename = f"images/scene_{i:03d}.jpg"
+              filename = f"scenes/scene_{i:03d}.jpg"
 
               subprocess.run([
                   "curl", "--fail", "--location",
@@ -214,7 +214,7 @@ jobs:
           import glob
           import subprocess
 
-          images = sorted(glob.glob("images/*.jpg"))
+          images = sorted(glob.glob("scenes/*.jpg"))
 
           if not images:
               raise RuntimeError("No images downloaded")
